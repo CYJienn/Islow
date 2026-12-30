@@ -2,8 +2,8 @@
 
 Edit ONEDRIVE_WORKBOOK and INVOICE_INPUT_DIR in local.env and .env to set the two paths. Config.json provides fallback paths. Windows paths in JSON need doubled backslashes, or use forward slashes:
 
-    "workbook": "C:/Users/chuay/OneDrive/InvoiceAssurance/Input/finance_enterprise_export.xlsx",
-    "invoice_input_dir": "C:/Users/chuay/OneDrive/InvoiceAssurance/Invoices"
+    "workbook": "~/OneDrive/InvoiceAssurance/Input/finance_enterprise_export.xlsx",
+    "invoice_input_dir": "~/OneDrive/InvoiceAssurance/Invoices"
 
 The Windows OneDrive client syncs these folders. Make files available offline. No OneDrive token, Microsoft token or Outlook setup is needed.
 
