@@ -2,7 +2,7 @@
 
 For the current simple OneDrive → document intake/OCR → checks → dashboard approval → Telegram flow, read [ONEDRIVE_FLOW.md](ONEDRIVE_FLOW.md). The local.env file selects the synced Excel references and PDF/DOCX/photo invoice folder. A completed run can email a review alert; the dashboard records approval before Telegram distribution. finance_export.json is overwritten only with complete supplied invoices.
 
-Imported from `C:\Users\chuay\WorkBuddy AI` on 2026-10-10. This is a separate, local finance service on port 8090; the Kaunter FastAPI service and Vite frontend remain separate applications.
+Imported from a local `WorkBuddy AI` folder on 2026-10-10. This is a separate, local finance service on port 8090; the Kaunter FastAPI service and Vite frontend remain separate applications.
 
 ## Company manager integration
 
@@ -24,7 +24,7 @@ Existing state, approvals, generated reports, Python caches, archives and local 
 ## Start on this computer
 
 ```powershell
-cd C:\Users\chuay\Islow\backend\finance
+cd backend\finance
 .\SETUP.ps1
 .\START.ps1
 ```
