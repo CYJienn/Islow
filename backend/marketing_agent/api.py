@@ -1,5 +1,6 @@
 import secrets
 from fastapi import APIRouter, Depends, FastAPI, Header, HTTPException
+from app.core.limits import allow_paid_request
 from .config import get_settings
 from .graph import analyze
 from .schemas import AnalyzeRequest, Report
@@ -22,6 +23,8 @@ def health() -> dict:
 
 @router.post("/marketing/analyze", response_model=Report, dependencies=[Depends(verify_token)])
 def marketing_analyze(request: AnalyzeRequest) -> Report:
+    if request.research_mode == "live" and not allow_paid_request():
+        raise HTTPException(status_code=429, detail="Too many live analyses right now. Please try again later.")
     return analyze(request)
 
 

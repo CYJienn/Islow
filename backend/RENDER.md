@@ -14,6 +14,8 @@ The root render.yaml records these settings. API docs are at /docs. On Vercel, s
 
 OPENAI_API_KEY is required for live manager answers. TAVILY_API_KEY is required for live competitor research. Add these privately through Render's environment settings. They are not supplied by this repository.
 
+PAID_REQUESTS_PER_MINUTE (default 10) and PAID_REQUESTS_PER_DAY (default 200) cap the requests that may use these keys, for all visitors together. The count is kept in memory and starts again when the instance restarts, so set a spending limit in the OpenAI and Tavily accounts as well.
+
 The free API profile excludes optional torch/transformers and GPU dependencies. Local sentiment inference therefore reports unavailable; other analysis can return partial results. Full local model inference needs a suitable separately provisioned runtime.
 
 The standalone invoice/report service on port 8090 is not included in this cloud deployment. Its synced Windows OneDrive paths, local SQLite approvals, Node artifact exporter and Telegram polling remain local. Hosted invoice reporting needs cloud document intake and persistent state; do not expose the existing localhost-only service directly.
